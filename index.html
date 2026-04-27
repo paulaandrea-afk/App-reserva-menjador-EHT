@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EHT Cambrils - Sistema de Reserves</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN per a les icones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --white: #ffffff;
+            --black: #1d1d1b;
+            --orange: #fe6c3a;
+            --peach: #fcbb73;
+            --bg-body: #f3f4f6; /* Fons no blanc per defecte */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--black);
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bg-corporate-black { background-color: var(--black); }
+        .bg-corporate-orange { background-color: var(--orange); }
+        .text-corporate-orange { color: var(--orange); }
+        .border-corporate-orange { border-color: var(--orange); }
+        .bg-corporate-peach { background-color: var(--peach); }
+
+        .btn-primary {
+            background-color: var(--orange);
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(254, 108, 58, 0.3);
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .option-card {
+            border: 2px solid #f3f4f6;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            background: white;
+        }
+
+        .option-card:hover {
+            border-color: var(--peach);
+            background-color: #fffaf5;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        select, input, textarea {
+            border: 1.5px solid #e5e7eb !important;
+            background-color: #fff !important;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            border-color: var(--orange) !important;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(254, 108, 58, 0.1);
+        }
+
+        .logo-container {
+            max-width: 150px;
+            margin: 0 auto;
+        }
+
+        .date-btn {
+            background: white;
+            transition: all 0.2s;
+            border: 2px solid #f3f4f6;
+        }
+
+        .animate-pulse-once {
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Estils personalitzats per a la scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-body);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start py-6 md:py-12">
+
+    <div id="app" class="max-w-md w-full px-4 flex-grow">
+        <!-- Capçalera Institucional -->
+        <header class="text-center mb-8 fade-in">
+            <div class="logo-container mb-4">
+                <img src="https://files.oaiusercontent.com/file-K8D8D3Y8D3Y8D3Y8D3Y8D3Y8" alt="Logo EHT Cambrils" class="w-full h-auto drop-shadow-md" onerror="this.src='https://via.placeholder.com/150?text=EHT+Logo'">
+            </div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-800">EHT Cambrils</h1>
+            <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.2em]">Sistema de Reserves Internes</p>
+        </header>
+
+        <!-- PAS 1: IDENTIFICACIÓ -->
+        <div id="step-login" class="card p-8 fade-in">
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-3 text-gray-800">
+                <span class="w-8 h-8 rounded-full bg-corporate-orange/10 flex items-center justify-center">
+                    <i class="fas fa-user-tag text-corporate-orange text-sm"></i>
+                </span>
+                Identificació
+            </h2>
+            
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5 ml-1">Selecciona el teu curs</label>
+                    <select id="user-course" class="w-full p-3.5 rounded-xl outline-none appearance-none shadow-sm text-sm">
+                        <option value="">Clica per triar...</option>
+                        <option>CFGM Cuina i serveis de restauració</option>
+                        <option>CFGM Forneria, Pastisseria i Confiteria</option>
+                        <option>CFGS Direcció de Cuina</option>
+                        <option>CFGS Gestió D'Allotjament Turístic</option>
+                        <option>CFGS Agències de viatges i Gestió d'Esdeveniments</option>
+                        <option>CFGS Guia Informació i Assistències Turístiques</option>
+                        <option>CFGS Processos i Qualitat en la Industria Alimentaria</option>
+                        <option>PTT Auxiliar de Vendes</option>
+                        <option>PTT Auxiliar d'Hoteleria</option>
+                        <option>PTT Auxiliar de viveres i Jardins</option>
+                        <option>PTT A de Preparació i Comercialització de Peix i Marisc</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5 ml-1">Correu electrònic</label>
+                    <input type="email" id="user-email" placeholder="usuari@alu.ehtc.cat" class="w-full p-3.5 rounded-xl outline-none shadow-sm text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-corporate-orange mb-1.5 ml-1">Al·lèrgies o Intol·leràncies</label>
+                    <textarea id="user-intolerances" rows="2" placeholder="Ex: No puc menjar gluten..." class="w-full p-3.5 rounded-xl outline-none shadow-sm text-sm"></textarea>
+                </div>
+
+                <button onclick="goToServiceSelection()" class="w-full btn-primary font-bold py-4 rounded-xl mt-4 shadow-lg shadow-orange-100 flex items-center justify-center gap-2">
+                    Següent pas
+                    <i class="fas fa-arrow-right text-xs opacity-70"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- PAS 2: TIPUS DE SERVEI -->
+        <div id="step-service" class="card p-8 hidden fade-in">
+            <h2 class="text-xl font-bold mb-2 text-gray-800">Què vols reservar?</h2>
+            <p class="text-gray-400 text-sm mb-8">Tria una de les opcions següents per continuar.</p>
+            
+            <div class="space-y-4">
+                <div onclick="selectService('dinar')" class="option-card p-6 rounded-2xl flex items-center gap-5 group">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-50 flex items-center justify-center text-corporate-orange group-hover:bg-corporate-orange group-hover:text-white transition-colors">
+                        <i class="fas fa-utensils text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800">Dinar al Restaurant</h3>
+                        <p class="text-xs text-gray-500">De dilluns a dijous</p>
+                    </div>
+                </div>
+
+                <div onclick="selectService('buffet')" class="option-card p-6 rounded-2xl flex items-center gap-5 group">
+                    <div class="w-14 h-14 rounded-2xl bg-peach-50 flex items-center justify-center text-orange-600 group-hover:bg-corporate-peach group-hover:text-white transition-colors" style="background-color: #fff5e6;">
+                        <i class="fas fa-concierge-bell text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800">Buffet de Divendres</h3>
+                        <p class="text-xs text-gray-500">Servei especial matinal</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="goBack('step-login')" class="w-full mt-10 text-[10px] font-bold text-gray-400 uppercase tracking-widest hover:text-gray-600 transition-colors">
+                <i class="fas fa-chevron-left mr-1"></i> Tornar a l'inici
+            </button>
+        </div>
+
+        <!-- PAS 3: DETALLS DEL DINAR -->
+        <div id="step-dinar-details" class="card p-8 hidden fade-in">
+            <h2 class="text-xl font-bold mb-8 text-center text-gray-800">Reserva de Dinar</h2>
+            
+            <div class="space-y-8">
+                <div>
+                    <p class="text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">1. Tria el dia del servei</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="setDate('Dilluns')" class="date-btn p-4 rounded-xl text-sm font-bold text-gray-600">Dilluns</button>
+                        <button onclick="setDate('Dimarts')" class="date-btn p-4 rounded-xl text-sm font-bold text-gray-600">Dimarts</button>
+                        <button onclick="setDate('Dimecres')" class="date-btn p-4 rounded-xl text-sm font-bold text-gray-600">Dimecres</button>
+                        <button onclick="setDate('Dijous')" class="date-btn p-4 rounded-xl text-sm font-bold text-gray-600">Dijous</button>
+                    </div>
+                </div>
+
+                <div id="shift-selection" class="hidden animate-pulse-once">
+                    <p class="text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">2. Tria el torn (Màx. 150 persones)</p>
+                    <div class="space-y-3">
+                        <button onclick="confirmBooking('13:00h')" class="w-full p-5 border-2 border-gray-100 rounded-2xl text-left flex justify-between items-center bg-white hover:border-corporate-orange transition-all group">
+                            <div>
+                                <span class="block text-2xl font-black text-gray-800">13:00h</span>
+                                <span class="text-[10px] text-green-600 font-bold uppercase tracking-tight">Places disponibles</span>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-corporate-orange group-hover:text-white transition-colors">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                        </button>
+                        <button onclick="confirmBooking('14:00h')" class="w-full p-5 border-2 border-gray-100 rounded-2xl text-left flex justify-between items-center bg-white hover:border-corporate-orange transition-all group">
+                            <div>
+                                <span class="block text-2xl font-black text-gray-800">14:00h</span>
+                                <span class="text-[10px] text-green-600 font-bold uppercase tracking-tight">Places disponibles</span>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-corporate-orange group-hover:text-white transition-colors">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="goBack('step-service')" class="w-full mt-10 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Enrere</button>
+        </div>
+
+        <!-- PAS 4: TICKET QR FINAL -->
+        <div id="step-ticket" class="card p-8 hidden fade-in text-center">
+            <div class="w-16 h-16 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check-circle text-3xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold mb-1 text-gray-800">Confirmació</h2>
+            <p id="res-final-day" class="text-corporate-orange font-black text-lg uppercase tracking-tight mb-6"></p>
+            
+            <div class="bg-gray-50 p-10 rounded-[32px] mb-8 relative border-2 border-dashed border-gray-200">
+                <div class="relative z-10 flex flex-col items-center">
+                    <i class="fas fa-qrcode text-8xl text-corporate-black mb-4"></i>
+                    <p class="text-[10px] font-mono text-gray-400 bg-white px-3 py-1 rounded-full shadow-sm" id="qr-code-val"></p>
+                </div>
+            </div>
+
+            <div class="text-left space-y-4 bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                <div class="flex justify-between items-center border-b border-gray-200 pb-2.5">
+                    <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Torn / Hora</span>
+                    <span id="res-final-time" class="text-sm font-bold text-gray-800"></span>
+                </div>
+                <div class="flex justify-between items-center border-b border-gray-200 pb-2.5">
+                    <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Alumne</span>
+                    <span id="res-final-email" class="text-sm font-medium text-gray-700 truncate ml-4"></span>
+                </div>
+                <div class="pt-1">
+                    <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest block mb-2">Alertes sanitàries</span>
+                    <div class="bg-red-50 text-red-600 text-[11px] p-3 rounded-xl font-bold border border-red-100 flex items-start gap-2" id="res-final-intol"></div>
+                </div>
+            </div>
+
+            <button onclick="window.location.reload()" class="mt-10 text-xs font-bold text-gray-400 uppercase hover:text-corporate-black transition-colors underline decoration-2 underline-offset-4">
+                Tancar sessió
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center pb-12">
+            <div class="h-0.5 w-8 bg-corporate-peach/40 mx-auto mb-6 rounded-full"></div>
+            <p class="text-[9px] font-bold text-gray-400 uppercase tracking-[0.3em]">Escola d'Hoteleria i Turisme de Cambrils</p>
+        </footer>
+    </div>
+
+    <script>
+        // Estat de l'aplicació
+        let state = {
+            userData: {},
+            selectedDay: "",
+            selectedService: ""
+        };
+
+        // Lògica de flux
+        function goToServiceSelection() {
+            const course = document.getElementById('user-course').value;
+            const email = document.getElementById('user-email').value;
+            const intolerances = document.getElementById('user-intolerances').value;
+
+            if (!course || !email) {
+                alert("Si us plau, omple el curs i el teu correu electrònic.");
+                return;
+            }
+
+            state.userData = { course, email, intolerances };
+            showScreen('step-service');
+        }
+
+        function selectService(type) {
+            state.selectedService = type;
+            if (type === 'dinar') {
+                showScreen('step-dinar-details');
+            } else {
+                state.selectedDay = "Divendres (Buffet)";
+                confirmBooking('10:30h');
+            }
+        }
+
+        function setDate(day) {
+            state.selectedDay = day;
+            
+            // Actualitzar visualment els botons
+            document.querySelectorAll('.date-btn').forEach(btn => {
+                btn.classList.remove('bg-corporate-black', 'text-white', 'border-corporate-black', 'shadow-md');
+                btn.classList.add('border-gray-100', 'text-gray-600');
+            });
+            
+            const selectedBtn = event.currentTarget;
+            selectedBtn.classList.remove('border-gray-100', 'text-gray-600');
+            selectedBtn.classList.add('bg-corporate-black', 'text-white', 'border-corporate-black', 'shadow-md');
+            
+            // Mostrar selecció de torn
+            const shiftDiv = document.getElementById('shift-selection');
+            shiftDiv.classList.remove('hidden');
+            setTimeout(() => {
+                shiftDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        function confirmBooking(time) {
+            // Emplenar dades del ticket
+            document.getElementById('res-final-day').innerText = state.selectedDay;
+            document.getElementById('res-final-time').innerText = time;
+            document.getElementById('res-final-email').innerText = state.userData.email;
+            
+            const intolerancesText = state.userData.intolerances.trim();
+            const intolContainer = document.getElementById('res-final-intol');
+            if (intolerancesText) {
+                intolContainer.innerHTML = `<i class="fas fa-exclamation-triangle mt-0.5"></i> <span>${intolerancesText}</span>`;
+                intolContainer.parentElement.classList.remove('hidden');
+            } else {
+                intolContainer.innerHTML = `<i class="fas fa-info-circle mt-0.5 text-gray-400"></i> <span class="text-gray-400">Cap alerta declarada</span>`;
+                intolContainer.classList.remove('bg-red-50', 'text-red-600', 'border-red-100');
+                intolContainer.classList.add('bg-gray-100', 'text-gray-500', 'border-gray-200');
+            }
+            
+            // ID de reserva únic
+            const resID = "EHTC-" + Math.random().toString(36).substr(2, 9).toUpperCase();
+            document.getElementById('qr-code-val').innerText = resID;
+
+            showScreen('step-ticket');
+        }
+
+        // Utilitats d'interfície
+        function showScreen(id) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            const target = document.getElementById(id);
+            target.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBack(target) {
+            showScreen(target);
+        }
+    </script>
+</body>
+</html>
